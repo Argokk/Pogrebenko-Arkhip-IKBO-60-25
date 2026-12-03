@@ -1,0 +1,30 @@
+start: (declaration | value)*
+
+declaration: _CONST NAME "=" value
+?value: HEX_NUMBER -> hex_number
+      | STRING     -> string
+      | array
+      | expression
+
+array: "#(" (value ("," value)*)? ")"
+
+?expression: "{" "+" operand operand "}"   -> add
+           | "{" "-" operand operand "}"   -> subtract
+           | "{" _ORD operand "}"          -> char_code
+           | "{" _ORD "(" operand ")" "}"  -> char_code
+
+?operand: value
+        | DECIMAL_NUMBER -> decimal_number
+        | NAME           -> reference
+
+_CONST.1: /const(?![a-zA-Z_0-9])/
+_ORD.1: /ord(?![a-zA-Z_0-9])/
+NAME: /[_a-zA-Z][_a-zA-Z0-9]*/
+HEX_NUMBER: /0[xX][0-9a-fA-F]+(?![a-zA-Z_0-9])/
+DECIMAL_NUMBER: /[0-9]+(?![a-zA-Z_0-9])/
+STRING: /\[\[(?s:.*?)\]\]/
+COMMENT: /"[^\r\n]*/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
