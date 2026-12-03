@@ -3,18 +3,10 @@ import java.util.List;
 import java.util.Map;
 
 public class Assembler {
-    static final int LOAD = 40;
-    private static final int READ = 21;
-    private static final int WRITE = 19;
-    private static final int BSWAP = 32;
-
     private static final int MIN_FIELD_VALUE = 0;
-    private static final int REGISTER_BITS = 3;
-    private static final int ADDRESS_BITS = 23;
-    private static final int CONSTANT_BITS = 30;
-    private static final int MAX_REGISTER = (1 << REGISTER_BITS) - 1;
-    private static final int MAX_ADDRESS = (1 << ADDRESS_BITS) - 1;
-    private static final int MAX_CONSTANT = (1 << CONSTANT_BITS) - 1;
+    private static final int MAX_REGISTER = (1 << Instruction.REGISTER_BITS) - 1;
+    private static final int MAX_ADDRESS = (1 << Instruction.ADDRESS_BITS) - 1;
+    private static final int MAX_CONSTANT = (1 << Instruction.CONSTANT_BITS) - 1;
     private static final int EXPECTED_FIELDS = 3;
 
     public List<Instruction> assemble(String source) {
@@ -40,16 +32,16 @@ public class Assembler {
 
         switch (operation) {
             case "\"load\"":
-                return new Instruction(LOAD, number(command, "value", MAX_CONSTANT),
+                return new Instruction(Instruction.LOAD, number(command, "value", MAX_CONSTANT),
                         number(command, "register", MAX_REGISTER));
             case "\"read\"":
-                return new Instruction(READ, number(command, "register", MAX_REGISTER),
+                return new Instruction(Instruction.READ, number(command, "register", MAX_REGISTER),
                         number(command, "address", MAX_ADDRESS));
             case "\"write\"":
-                return new Instruction(WRITE, number(command, "addressRegister", MAX_REGISTER),
+                return new Instruction(Instruction.WRITE, number(command, "addressRegister", MAX_REGISTER),
                         number(command, "sourceRegister", MAX_REGISTER));
             case "\"bswap\"":
-                return new Instruction(BSWAP, number(command, "register", MAX_REGISTER),
+                return new Instruction(Instruction.BSWAP, number(command, "register", MAX_REGISTER),
                         number(command, "address", MAX_ADDRESS));
             default:
                 throw new IllegalArgumentException("Неизвестная операция " + operation);

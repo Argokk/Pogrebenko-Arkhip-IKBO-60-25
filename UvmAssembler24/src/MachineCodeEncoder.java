@@ -2,10 +2,7 @@ import java.util.List;
 import java.util.StringJoiner;
 
 public class MachineCodeEncoder {
-    private static final int BYTES_PER_COMMAND = 5;
-    private static final int FIELD_B_SHIFT = 6;
-    private static final int LOAD_FIELD_C_SHIFT = 36;
-    private static final int OTHER_FIELD_C_SHIFT = 9;
+    private static final int BYTES_PER_COMMAND = Instruction.BYTES_PER_COMMAND;
 
     public byte[] encode(List<Instruction> program) {
         byte[] result = new byte[program.size() * BYTES_PER_COMMAND];
@@ -22,13 +19,13 @@ public class MachineCodeEncoder {
     }
 
     private long packFields(Instruction instruction) {
-        int fieldCShift = OTHER_FIELD_C_SHIFT;
-        if (instruction.getOpcode() == Assembler.LOAD) {
-            fieldCShift = LOAD_FIELD_C_SHIFT;
+        int fieldCShift = Instruction.OTHER_FIELD_C_SHIFT;
+        if (instruction.getOpcode() == Instruction.LOAD) {
+            fieldCShift = Instruction.LOAD_FIELD_C_SHIFT;
         }
 
         long opcode = instruction.getOpcode();
-        long fieldB = (long) instruction.getFieldB() << FIELD_B_SHIFT;
+        long fieldB = (long) instruction.getFieldB() << Instruction.OPCODE_BITS;
         long fieldC = (long) instruction.getFieldC() << fieldCShift;
         return opcode | fieldB | fieldC;
     }

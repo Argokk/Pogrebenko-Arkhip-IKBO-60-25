@@ -1,0 +1,25 @@
+[
+  {"op": "load", "register": 0, "value": 500},
+  {"op": "load", "register": 1, "value": 111},
+  {"op": "write", "addressRegister": 0, "sourceRegister": 1},
+
+  {"op": "load", "register": 0, "value": 501},
+  {"op": "load", "register": 1, "value": 1073741823},
+  {"op": "write", "addressRegister": 0, "sourceRegister": 1},
+
+  {"op": "load", "register": 0, "value": 502},
+  {"op": "load", "register": 1, "value": 333},
+  {"op": "write", "addressRegister": 0, "sourceRegister": 1},
+
+  {"op": "read", "register": 2, "address": 500},
+  {"op": "load", "register": 3, "value": 600},
+  {"op": "write", "addressRegister": 3, "sourceRegister": 2},
+
+  {"op": "read", "register": 2, "address": 501},
+  {"op": "load", "register": 3, "value": 601},
+  {"op": "write", "addressRegister": 3, "sourceRegister": 2},
+
+  {"op": "read", "register": 2, "address": 502},
+  {"op": "load", "register": 3, "value": 602},
+  {"op": "write", "addressRegister": 3, "sourceRegister": 2}
+]
