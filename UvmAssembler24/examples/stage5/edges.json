@@ -1,0 +1,36 @@
+[
+  {"op": "load", "register": 0, "value": 800},
+  {"op": "load", "register": 1, "value": 0},
+  {"op": "write", "addressRegister": 0, "sourceRegister": 1},
+
+  {"op": "load", "register": 0, "value": 801},
+  {"op": "load", "register": 1, "value": 1},
+  {"op": "write", "addressRegister": 0, "sourceRegister": 1},
+
+  {"op": "load", "register": 0, "value": 802},
+  {"op": "load", "register": 1, "value": 128},
+  {"op": "write", "addressRegister": 0, "sourceRegister": 1},
+
+  {"op": "load", "register": 0, "value": 803},
+  {"op": "load", "register": 1, "value": 255},
+  {"op": "write", "addressRegister": 0, "sourceRegister": 1},
+
+  {"op": "load", "register": 0, "value": 804},
+  {"op": "load", "register": 1, "value": 1073741823},
+  {"op": "write", "addressRegister": 0, "sourceRegister": 1},
+
+  {"op": "read", "register": 2, "address": 800},
+  {"op": "bswap", "register": 2, "address": 800},
+
+  {"op": "read", "register": 2, "address": 801},
+  {"op": "bswap", "register": 2, "address": 801},
+
+  {"op": "read", "register": 2, "address": 802},
+  {"op": "bswap", "register": 2, "address": 802},
+
+  {"op": "read", "register": 2, "address": 803},
+  {"op": "bswap", "register": 2, "address": 803},
+
+  {"op": "read", "register": 2, "address": 804},
+  {"op": "bswap", "register": 2, "address": 804}
+]

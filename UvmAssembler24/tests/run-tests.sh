@@ -7,8 +7,14 @@ binary="$test_dir/test.bin"
 normal_binary="$test_dir/normal.bin"
 copy_binary="$test_dir/copy.bin"
 swap_binary="$test_dir/bswap.bin"
+vector_binary="$test_dir/vector.bin"
 dump="$test_dir/dump.csv"
-trap 'rm -f "$binary" "$normal_binary" "$copy_binary" "$swap_binary" "$dump"; rmdir "$test_dir"' EXIT
+
+cleanup() {
+    rm -f "$binary" "$normal_binary" "$copy_binary" "$swap_binary" "$vector_binary" "$dump"
+    rmdir "$test_dir"
+}
+trap cleanup EXIT
 
 actual=$(sh run.sh tests/variant24.json "$binary" true)
 printf '%s\n' "$actual" | diff -u tests/expected.txt -
@@ -33,3 +39,10 @@ java -cp out Main tests/bswap.json "$swap_binary" false
 sh interpret.sh "$swap_binary" "$dump" 700:703
 diff -u tests/bswap-expected.csv "$dump"
 printf 'PASS: bswap переставил байты и записал результат в память.\n'
+
+for example in basic edges patterns; do
+    java -cp out Main "examples/stage5/$example.json" "$vector_binary" false
+    java -cp out InterpreterMain "$vector_binary" "$dump" 800:804
+    diff -u "tests/stage5/$example.csv" "$dump"
+    printf 'PASS: вектор %s обработан в исходных ячейках.\n' "$example"
+done
