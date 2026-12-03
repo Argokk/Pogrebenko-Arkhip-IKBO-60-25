@@ -1,0 +1,6 @@
+[
+  {"op": "load", "value": 607, "register": 3},
+  {"op": "read", "register": 3, "address": 567},
+  {"op": "write", "addressRegister": 7, "sourceRegister": 7},
+  {"op": "bswap", "register": 5, "address": 602}
+]
