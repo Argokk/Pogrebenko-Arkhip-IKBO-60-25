@@ -6,8 +6,9 @@ test_dir=$(mktemp -d)
 binary="$test_dir/test.bin"
 normal_binary="$test_dir/normal.bin"
 copy_binary="$test_dir/copy.bin"
+swap_binary="$test_dir/bswap.bin"
 dump="$test_dir/dump.csv"
-trap 'rm -f "$binary" "$normal_binary" "$copy_binary" "$dump"; rmdir "$test_dir"' EXIT
+trap 'rm -f "$binary" "$normal_binary" "$copy_binary" "$swap_binary" "$dump"; rmdir "$test_dir"' EXIT
 
 actual=$(sh run.sh tests/variant24.json "$binary" true)
 printf '%s\n' "$actual" | diff -u tests/expected.txt -
@@ -27,3 +28,8 @@ java -cp out Main tests/copy-array.json "$copy_binary" false
 sh interpret.sh "$copy_binary" "$dump" 599:603
 diff -u tests/copy-expected.csv "$dump"
 printf 'PASS: массив скопирован, дамп совпал с ожидаемым.\n'
+
+java -cp out Main tests/bswap.json "$swap_binary" false
+sh interpret.sh "$swap_binary" "$dump" 700:703
+diff -u tests/bswap-expected.csv "$dump"
+printf 'PASS: bswap переставил байты и записал результат в память.\n'

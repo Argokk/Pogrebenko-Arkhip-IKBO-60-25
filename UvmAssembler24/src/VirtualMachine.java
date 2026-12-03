@@ -34,10 +34,17 @@ public class VirtualMachine {
                 writeMemory(registers[fieldB], registers[fieldC]);
                 break;
             case Instruction.BSWAP:
-                throw new IllegalArgumentException("Выполнение bswap появится на этапе 4");
+                swapBytesToMemory(fieldB, fieldC);
+                break;
             default:
                 throw new IllegalArgumentException("Неизвестный код команды: " + instruction.getOpcode());
         }
+    }
+
+    private void swapBytesToMemory(int sourceRegister, int address) {
+        int value = registers[sourceRegister];
+        int swappedValue = Integer.reverseBytes(value);
+        writeMemory(address, swappedValue);
     }
 
     private void writeMemory(int address, int value) {
