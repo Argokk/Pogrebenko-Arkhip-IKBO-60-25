@@ -19,7 +19,7 @@ public class Main {
             Path outputPath = Path.of(args[1]);
             boolean testMode = readTestMode(args[2]);
             List<Instruction> program = new Assembler().assemble(Files.readString(sourcePath));
-            showResult(program, outputPath, testMode);
+            writeResult(program, outputPath, testMode);
         } catch (IOException | IllegalArgumentException e) {
             System.err.println("Ошибка: " + e.getMessage());
             System.exit(ERROR_EXIT_CODE);
@@ -33,14 +33,15 @@ public class Main {
         return Boolean.parseBoolean(value);
     }
 
-    private static void showResult(List<Instruction> program, Path outputPath, boolean testMode) {
+    private static void writeResult(List<Instruction> program, Path outputPath, boolean testMode)
+            throws IOException {
+        MachineCodeEncoder encoder = new MachineCodeEncoder();
+        byte[] machineCode = encoder.encode(program);
+        Files.write(outputPath, machineCode);
+
+        System.out.println("Число ассемблированных команд: " + program.size());
         if (testMode) {
-            for (Instruction instruction : program) {
-                System.out.println(instruction);
-            }
-        } else {
-            System.out.println("Команд разобрано: " + program.size());
-            System.out.println("Двоичный файл будет записываться на этапе 2: " + outputPath);
+            encoder.printBytes(machineCode);
         }
     }
 }

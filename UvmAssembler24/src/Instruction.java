@@ -9,6 +9,18 @@ public class Instruction {
         this.fieldC = fieldC;
     }
 
+    public int getOpcode() {
+        return opcode;
+    }
+
+    public int getFieldB() {
+        return fieldB;
+    }
+
+    public int getFieldC() {
+        return fieldC;
+    }
+
     @Override
     public String toString() {
         return "A=" + opcode + ", B=" + fieldB + ", C=" + fieldC;

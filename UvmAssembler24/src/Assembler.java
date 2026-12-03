@@ -3,7 +3,7 @@ import java.util.List;
 import java.util.Map;
 
 public class Assembler {
-    private static final int LOAD = 40;
+    static final int LOAD = 40;
     private static final int READ = 21;
     private static final int WRITE = 19;
     private static final int BSWAP = 32;
