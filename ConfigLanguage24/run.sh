@@ -2,15 +2,8 @@
 set -eu
 
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-if [ -x "$project_dir/.venv/bin/python" ]; then
-    python="$project_dir/.venv/bin/python"
-else
-    python=python3
-fi
-
-if ! "$python" -c 'import lark' 2>/dev/null; then
-    printf '%s\n' 'Нужен Lark. Команды установки указаны в README.md.' >&2
-    exit 1
-fi
-
-exec "$python" "$project_dir/src/main.py" "$@"
+mkdir -p "$project_dir/out"
+build_dir=$(mktemp -d "$project_dir/out/run.XXXXXXXX")
+trap 'rm -rf -- "$build_dir"' EXIT
+sh "$project_dir/build.sh" "$build_dir"
+java -cp "$build_dir/classes:$project_dir/out/antlr-4.13.2-complete.jar" Main "$@"
